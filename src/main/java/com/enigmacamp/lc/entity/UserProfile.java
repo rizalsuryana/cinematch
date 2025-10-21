@@ -17,9 +17,12 @@ import java.util.List;
 
 @Tag(name = "UserProfile")
 public class UserProfile extends BaseEntity {
-
-    @Column(unique = true, nullable = false)
-    private String username;
+    //
+//    @Column(unique = true, nullable = false)
+//    private String username;
+    @OneToOne(cascade = CascadeType.ALL)
+    @JoinColumn(name = "user_id")
+    private User user;
 
     @Column(nullable = false)
     private String name;
