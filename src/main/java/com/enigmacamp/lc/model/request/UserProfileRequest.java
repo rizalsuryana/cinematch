@@ -14,8 +14,8 @@ import java.util.List;
 @Builder
 public class UserProfileRequest {
     private Long id;
-    @NotBlank(message = "username is required")
-    private String username;
+    @NotBlank(message = "email is required")
+    private String email;
 
     @NotBlank(message = "Name is required")
     private String name;

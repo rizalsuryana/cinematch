@@ -11,7 +11,7 @@ import java.util.List;
 @Builder
 public class UserProfileResponse {
     private Long id;
-    private String username;
+    private String email;
 
     private String name;
     private LocalDate birthDate;

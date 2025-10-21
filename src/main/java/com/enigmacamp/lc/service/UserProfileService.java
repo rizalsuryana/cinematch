@@ -27,9 +27,9 @@ public class UserProfileService {
     @Transactional(rollbackFor = Exception.class)
     public UserProfile create(UserProfileRequest request) {
 
-        isUsernameExist(request);
+        isEmailExists(request);
         UserProfile user = UserProfile.builder()
-                .username(request.getUsername().toLowerCase())
+                .email(request.getEmail().toLowerCase())
                 .name(request.getName())
                 .birthDate(request.getBirthDate())
                 .hobbies(request.getHobbies())
@@ -56,11 +56,11 @@ public class UserProfileService {
 
         //cek id
         UserProfile userUpdate = getById(id);
-        isUsernameExist(request);
+        isEmailExists(request);
 
 
         //mapping
-        userUpdate.setUsername(request.getUsername().toLowerCase());
+        userUpdate.setEmail(request.getEmail().toLowerCase());
         userUpdate.setName(request.getName());
         userUpdate.setBirthDate(request.getBirthDate());
         userUpdate.setHobbies(request.getHobbies());
@@ -81,13 +81,13 @@ public class UserProfileService {
     }
 
 
-    private void isUsernameExist(UserProfileRequest request) {
+    private void isEmailExists(UserProfileRequest request) {
         if (request.getId() != null) {
-            if (userProfileRepository.existsByUsernameAndIdNot(request.getUsername().toLowerCase(), request.getId())) {
+            if (userProfileRepository.existsByEmailAndIdNot(request.getEmail().toLowerCase(), request.getId())) {
                 throw new ResourceDuplicateException("username already exists");
             }
         } else {
-            if (userProfileRepository.existsByUsername(request.getUsername().toLowerCase())) {
+            if (userProfileRepository.existsByEmail(request.getEmail().toLowerCase())) {
                 throw new ResourceDuplicateException("username already exists");
             }
         }
