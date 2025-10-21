@@ -1,5 +1,6 @@
 package com.enigmacamp.lc.entity;
 
+import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.persistence.*;
 import lombok.*;
 
@@ -14,8 +15,11 @@ import java.util.List;
 @Setter
 @Builder
 
-
+@Tag(name = "UserProfile")
 public class UserProfile extends BaseEntity {
+
+    @Column(unique = true, nullable = false)
+    private String username;
 
     @Column(nullable = false)
     private String name;
