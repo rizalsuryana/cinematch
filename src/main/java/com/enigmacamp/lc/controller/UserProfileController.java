@@ -32,7 +32,7 @@ public class UserProfileController {
                 .extractTitlesFromRecommendation(user.getRecommendedFilms());
 
         return UserProfileResponse.builder()
-                .username(user.getUsername())
+                .email(user.getEmail())
                 .id(user.getId())
                 .name(user.getName())
                 .birthDate(user.getBirthDate())

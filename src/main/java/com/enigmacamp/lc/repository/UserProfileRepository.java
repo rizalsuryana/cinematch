@@ -11,8 +11,8 @@ import java.util.Optional;
 
 @Repository
 public interface UserProfileRepository extends JpaRepository<UserProfile, Long> {
-    boolean existsByUsername(String username);
-    boolean existsByUsernameAndIdNot(String username, Long id);
+//    boolean existsByUsername(String username);
+//    boolean existsByUsernameAndIdNot(String username, Long id);
 
     boolean existsByEmail(String email);
 
